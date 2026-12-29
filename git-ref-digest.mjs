@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
+import { realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 
 function parseArgs(argv) {
@@ -309,4 +311,9 @@ function main() {
   process.stdout.write(`${formatSummary(summary)}\n`);
 }
 
-main();
+export { parseNameStatus, buildModuleMap, buildChangeCounts, suggestRisks, suggestTests };
+
+// Resolve the link used by npm bin before comparing the entry point.
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}

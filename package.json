@@ -16,6 +16,7 @@
   "scripts": {
     "start": "node ./git-ref-digest.mjs",
     "digest": "node ./git-ref-digest.mjs",
+    "test": "node --test",
     "check": "node ./git-ref-digest.mjs --help"
   }
 }
